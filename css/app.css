@@ -1,0 +1,1028 @@
+/* 全局设计系统:Soft Pastel Lavender(与小程序版 app.wxss 一致)
+   淡薰衣草底 + 近白大圆角卡 + 粉(电)/紫(水)双色 + 黑主按钮
+   小程序 rpx 按 1rpx = 0.5px 换算(375pt 设计宽度) */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  --bg: #eeedf5;
+  --card: #fbfafe;
+  --ink: #17171c;
+  --sub: #6f6f7a;
+  --pink: #e89b9b;
+  --pink-soft: #f9e9e9;
+  --lilac: #a9a5ee;
+  --lilac-soft: #edecfa;
+  --danger: #e5484d;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-touch-callout: none;
+}
+
+input, textarea, select, button {
+  font-family: inherit;
+  color: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.hidden-input {
+  position: fixed;
+  left: -9999px;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* 给悬浮胶囊 TabBar 留出底部空间(仅 Tab 页) */
+#tab-screen {
+  padding-bottom: calc(95px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 推入页导航栏(对应小程序 navigateTo 页顶部返回栏) ---------- */
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 0 18px;
+  padding-top: env(safe-area-inset-top);
+  background: var(--bg);
+}
+
+.nav-back {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+  color: var(--ink);
+  margin-left: -8px;
+}
+
+.nav-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.nav-right {
+  width: 32px;
+}
+
+#push-content {
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+}
+
+/* ---------- 大圆角卡片 ---------- */
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  margin: 0 14px 12px;
+  padding: 16px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* 页面大标题(参考图黑色两行大标题) */
+.page-title {
+  padding: 8px 18px 14px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- 按钮 ---------- */
+.btn-primary {
+  display: block;
+  width: 100%;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 15px;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.btn-primary:active {
+  opacity: 0.8;
+}
+
+.btn-plain {
+  display: block;
+  width: 100%;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 999px;
+  font-size: 15px;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.btn-plain:active {
+  opacity: 0.8;
+}
+
+.btn-danger-plain {
+  display: block;
+  width: 100%;
+  background: var(--pink-soft);
+  color: var(--danger);
+  border-radius: 999px;
+  font-size: 14px;
+  padding: 7px 0;
+  text-align: center;
+}
+
+.btn-danger-plain:active {
+  opacity: 0.8;
+}
+
+/* 弱化的说明文字 */
+.hint {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+/* 表单行 */
+.form-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.form-row:last-of-type {
+  border-bottom: none;
+}
+
+.form-label {
+  width: 100px;
+  flex-shrink: 0;
+  color: var(--sub);
+}
+
+.form-input {
+  flex: 1;
+  text-align: right;
+  font-size: 14px;
+}
+
+/* 白色圆形图标按钮(参考图右上角) */
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(23, 23, 28, 0.06);
+}
+
+.icon-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-btn:active {
+  opacity: 0.7;
+}
+
+/* ---------- 首页 ---------- */
+/* 顶部品牌栏 */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(8px + env(safe-area-inset-top)) 18px 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 18px 5px 5px;
+  box-shadow: 0 2px 8px rgba(23, 23, 28, 0.06);
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--lilac);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 9px;
+}
+
+.brand-badge img {
+  width: 18px;
+  height: 18px;
+}
+
+.brand-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--sub);
+}
+
+/* 大标题区 */
+.page-head {
+  padding: 14px 18px 18px;
+}
+
+.head-sub {
+  font-size: 13px;
+  color: var(--sub);
+  margin-bottom: 4px;
+}
+
+.head-main {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.head-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.head-share {
+  flex-shrink: 0;
+  margin-left: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(23, 23, 28, 0.06);
+}
+
+.head-share img {
+  width: 18px;
+  height: 18px;
+}
+
+.head-share:active {
+  opacity: 0.7;
+}
+
+.head-tip {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* 用量卡:淡紫底(参考图图表卡) */
+.usage-card {
+  background: #efedf8;
+}
+
+.usage-row {
+  display: flex;
+}
+
+.usage {
+  flex: 1;
+}
+
+.usage-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.usage-elec {
+  background: var(--pink-soft);
+}
+
+.usage-water {
+  background: #e4e2f7;
+}
+
+.usage-icon-wrap img {
+  width: 20px;
+  height: 20px;
+}
+
+.usage-num {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.usage-unit {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 400;
+}
+
+.usage-cost {
+  font-size: 13px;
+  color: var(--sub);
+  margin-top: 2px;
+}
+
+.stat-detail {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e2dff0;
+  color: var(--sub);
+  font-size: 12px;
+}
+
+/* 话术卡 */
+.msg-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13px;
+  color: #555;
+  white-space: pre-wrap;
+  margin-bottom: 12px;
+}
+
+.action-row {
+  display: flex;
+}
+
+.action-row button {
+  flex: 1;
+  margin: 0;
+}
+
+.action-row button + button {
+  margin-left: 10px;
+}
+
+/* ---------- 记一笔 ---------- */
+.picker-value {
+  color: var(--ink);
+}
+
+.picker-period {
+  font-size: 13px;
+}
+
+.prev-line {
+  margin-top: 8px;
+}
+
+.period-line {
+  margin-top: 6px;
+}
+
+.result-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.result-item {
+  width: 50%;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.result-num {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.num-elec {
+  color: var(--pink);
+}
+
+.num-water {
+  color: var(--lilac);
+}
+
+.result-label {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 2px;
+}
+
+.result-total {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #eceaf4;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.save-btn {
+  margin: 14px;
+}
+
+/* 隐藏的月份选择器:点账期行触发系统月份滚轮 */
+.month-input {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+/* ---------- 全部明细 ---------- */
+.g-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.g-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.g-total {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* 柱状图:圆头粗柱,下粉(电)上紫(水) */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  height: 120px;
+}
+
+.bar-col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.stack {
+  width: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 9px 9px 3px 3px;
+  overflow: hidden;
+}
+
+.seg-water {
+  background: var(--lilac);
+}
+
+.seg-elec {
+  background: var(--pink);
+}
+
+.bar-base {
+  width: 18px;
+  height: 3px;
+  background: #e2dff0;
+  border-radius: 2px;
+}
+
+.bar-label {
+  font-size: 10px;
+  color: var(--sub);
+  margin-top: 5px;
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 4px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  color: var(--sub);
+  margin: 0 10px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.dot-elec {
+  background: var(--pink);
+}
+
+.dot-water {
+  background: var(--lilac);
+}
+
+/* 左滑操作:外层定位,内容层盖住右侧按钮区 */
+.rec-wrap {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #eceaf4;
+  margin-top: 8px;
+}
+
+.rec-wrap:last-child {
+  border-bottom: none;
+}
+
+.rec {
+  position: relative;
+  z-index: 1;
+  padding: 10px 4px;
+  background: var(--card);
+  transition: transform 0.25s ease;
+  border-radius: 10px;
+}
+
+.rec-open {
+  transform: translateX(-140px);
+}
+
+.rec-swipe {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+}
+
+.swipe-btn {
+  width: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 13px;
+  background: var(--ink);
+}
+
+.swipe-btn-danger {
+  background: var(--danger);
+  border-radius: 0 10px 10px 0;
+}
+
+.rec-head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.rec-period-main {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rec-total {
+  font-weight: 700;
+}
+
+.rec-body {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+/* ---------- 历史页 ---------- */
+.year-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.year-switch {
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(23, 23, 28, 0.05);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.summary {
+  display: flex;
+  margin-top: 14px;
+}
+
+.summary-item {
+  flex: 1;
+}
+
+.summary-num {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.summary-label {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+  color: var(--sub);
+  margin-top: 3px;
+}
+
+.chart-card {
+  background: #efedf8;
+}
+
+.chart-card .chart {
+  height: 130px;
+}
+
+.chart-card .stack {
+  width: 20px;
+  border-radius: 10px 10px 4px 4px;
+}
+
+.chart-card .legend {
+  margin-top: 10px;
+}
+
+/* 最新 5 条明细概览 */
+.brief-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.brief-more {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.brief-rec {
+  padding: 9px 0;
+  border-bottom: 1px solid #eceaf4;
+}
+
+.brief-rec:last-of-type {
+  border-bottom: none;
+}
+
+.brief-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brief-period {
+  font-size: 13px;
+}
+
+.brief-total {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.brief-detail {
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 2px;
+}
+
+/* ---------- 设置页 ---------- */
+.field {
+  margin-bottom: 12px;
+}
+
+.field-label {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.field-input {
+  background: #fff;
+  border-radius: 12px;
+  padding: 11px 12px;
+  width: 100%;
+  font-size: 15px;
+  text-align: left;
+}
+
+.tpl-preview {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 13px;
+  color: #555;
+  white-space: pre-wrap;
+}
+
+.tpl-hint {
+  margin-top: 8px;
+  background: var(--lilac-soft);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 999px;
+  padding: 9px 0;
+}
+
+.tpl-hint:active {
+  opacity: 0.8;
+}
+
+.link-default {
+  color: var(--lilac);
+  font-size: 12px;
+  text-align: center;
+  padding: 4px 0 8px;
+}
+
+.backup-step {
+  margin-bottom: 16px;
+}
+
+.backup-step:last-child {
+  margin-bottom: 0;
+}
+
+.step-tag {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.step-text {
+  color: var(--sub);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.restore-link {
+  margin-top: 8px;
+}
+
+/* ---------- 弹窗(通用遮罩 + 居中卡片) ---------- */
+.mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(23, 23, 28, 0.45);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog {
+  width: 310px;
+  max-width: calc(100vw - 40px);
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px;
+  box-sizing: border-box;
+}
+
+.dialog-title {
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.tpl-area {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  width: 100%;
+  font-size: 13px;
+  margin-bottom: 8px;
+  resize: none;
+}
+
+.dialog-area {
+  height: 150px;
+}
+
+.dialog-hint {
+  margin-bottom: 10px;
+}
+
+.token-row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.token-tag {
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--lilac-soft);
+  border-radius: 999px;
+  padding: 4px 11px;
+  margin: 0 6px 6px 0;
+}
+
+.token-tag:active {
+  opacity: 0.7;
+}
+
+.dialog-btns {
+  display: flex;
+}
+
+.dialog-btn {
+  flex: 1;
+  margin: 0 5px;
+  font-size: 14px;
+}
+
+.dialog-btn:first-child {
+  margin-left: 0;
+}
+
+.dialog-btn:last-child {
+  margin-right: 0;
+}
+
+/* 系统确认框样式(wx.showModal 风格) */
+.wx-dialog {
+  padding: 20px 18px 0;
+  overflow: hidden;
+}
+
+.wx-dialog-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.wx-dialog-content {
+  font-size: 13px;
+  color: var(--sub);
+  text-align: center;
+  padding: 10px 6px 18px;
+  white-space: pre-wrap;
+}
+
+.wx-dialog-btns {
+  display: flex;
+  border-top: 1px solid #eceaf4;
+  margin: 0 -18px;
+}
+
+.wx-btn {
+  flex: 1;
+  padding: 12px 0;
+  font-size: 15px;
+  background: none;
+}
+
+.wx-btn:active {
+  background: #f2f1f8;
+}
+
+.wx-btn-cancel {
+  color: var(--sub);
+  border-right: 1px solid #eceaf4;
+}
+
+.wx-btn-confirm {
+  color: #576b95;
+  font-weight: 600;
+}
+
+.wx-btn-danger {
+  color: var(--danger);
+}
+
+/* ---------- 轻提示(居中浮层) ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(23, 23, 28, 0.78);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 13px;
+  max-width: 240px;
+  text-align: center;
+  z-index: 200;
+  pointer-events: none;
+}
+
+.toast-icon {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+/* ---------- 胶囊悬浮 TabBar:fixed 定位 + 底部安全区 ---------- */
+.tabbar {
+  position: fixed;
+  left: 24px;
+  right: 24px;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-radius: 999px;
+  display: flex;
+  padding: 5px 8px;
+  box-shadow: 0 8px 24px rgba(23, 23, 28, 0.14);
+  z-index: 50;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 0 2px;
+}
+
+/* 选中项:黑圆底白图标 */
+.tab-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.tab-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+.tab-active {
+  background: #17171c;
+}
+
+.tab-text {
+  font-size: 10px;
+  color: #8b8b96;
+  margin-top: 2px;
+}
+
+.tab-text-active {
+  color: #17171c;
+  font-weight: 600;
+}

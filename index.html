@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#eeedf5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="租房水电费">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>租房水电费</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <!-- Tab 页内容区(首页 / 历史 / 设置) -->
+  <div id="tab-screen"></div>
+
+  <!-- 推入式页面(记一笔 / 全部明细),带返回导航栏,对应小程序 navigateTo 页 -->
+  <div id="push-screen" class="hidden">
+    <div class="nav-bar">
+      <div class="nav-back" id="nav-back">‹</div>
+      <div class="nav-title" id="nav-title"></div>
+      <div class="nav-right"></div>
+    </div>
+    <div id="push-content"></div>
+  </div>
+
+  <!-- 底部胶囊 TabBar -->
+  <div class="tabbar" id="tabbar"></div>
+
+  <!-- 轻提示 -->
+  <div id="toast" class="toast hidden">
+    <div id="toast-icon" class="toast-icon hidden">✓</div>
+    <div id="toast-text"></div>
+  </div>
+
+  <!-- 弹窗挂载点(wx.showModal / 话术编辑 / 粘贴恢复) -->
+  <div id="modal-root"></div>
+
+  <!-- 恢复数据用的文件选择器(隐藏) -->
+  <input type="file" id="import-file" accept=".json,application/json" class="hidden-input">
+
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // 注册 Service Worker:让应用添加到主屏幕后可离线打开
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js')
+      })
+    }
+  </script>
+</body>
+</html>
